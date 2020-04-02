@@ -1,6 +1,6 @@
 # Monaco Editor
 
-### Instalação Monaco
+### Instalação
 
 Os pacotes necessários para a utilização do Moanco Editor em sua versão ESM são `monaco-editor` e `monaco-editor-webpack-plugin`, este último somente no projeto que contém o arquivo de configuração `webpack`.
 
@@ -16,7 +16,7 @@ Monaco Editor Webpack Plugin
 yarn add monaco-editor-webpack-plugin
 ```
 
-### Configuração Monaco
+### Configuração
 
 No arquivo webpack do projeto requerer o pacote referente a configuração de webpack do Monaco Editor, na configuração de módulos pode ser necessário indicar que o uso de _loaders_ específicos para os estilos e fontes do Monaco Editor, e assim pode ser necessário excluir o caminho do Monaco Editor de demais _loaders_ instalados, e por fim a definição do plugin webpack do Monaco, podendo definir apenas um conjunto de linguagens a ser importado.
 
