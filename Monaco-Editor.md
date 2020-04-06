@@ -157,7 +157,7 @@ const languageDef = {
     '^=',
   ],
   symbols: /[=><!~?:&|+\-*\/\^%]+/,
-  function: /_[A-Za-z0-9]+(?=\((.*?)\))/,
+  function: /_[A-Za-z0-9_]+(?=\((.*?)\))/,
   tokenizer: {
     root: [
       [
@@ -193,4 +193,108 @@ const languageDef = {
 };
 
 monaco.languages.setMonarchTokensProvider('language', languageDef);
+```
+
+
+### _Hover_
+
+O _hover_ representa uma informação adicional para um símbolo ou palavra, e são renderizados no estilo de _tooltip_.
+
+O provedor de _hover_ do Monaco Editor, é registrado por linguagem, e é chamado ao se passar o _cursor_ do mouse em cima de cada trecho do texto, e então dentro do método `provideHover` possui um retorno, a caixa de texto do _hover_ é exibida para a posição informada no _range_ e com o texto de _contents_.
+
+No exemplo abaixo, é definido um provedor de _hover_ para a linguagem 'language', que verifica se a posição em que mouse parou seja uma palavra, e que esta seja encontrada na lista de funções _functions_, a descrição da função é retornada para ser exibida pelo _hover_.
+
+```javascript
+const functions = [
+  {
+    name: "_DATA",
+    description: "Cria uma nova data com base nos parâmetros informados."
+  }
+];
+monaco.languages.registerHoverProvider("language", {
+  provideHover: function(model, position) {
+    const word = model.getWordAtPosition(position);
+    if (word) {
+      const fn = functions.find(item => item.name === word.word);
+      if (fn) {
+        return {
+          range: new monaco.Range(
+            position.lineNumber,
+            word.startColumn,
+            position.lineNumber,
+            word.endColumn
+          ),
+          contents: [
+            { value: `(função) ${fn.name}` },
+            { value: fn.description }
+          ]
+        };
+      }
+    }
+  }
+});
+```
+
+### Sugestões de Código
+
+O provedor de sugestões disponibilizado pelo Monaco Editor é específico por linguagem, e possui como principal função _provideCompletionItems_, que deve retornar as sugestões conforme formato especificado pelo Monaco Editor, contendo _label_, o nome utilizado para verificar a compatibilidade com o texto sendo digitado, _kind_, que se refere ao tipo de sugestão, _insertText_, para prover o texto que será inserido, _insertTextRules_ , que permite configurar como o texto será inserido, _detail_ que prove detalhes adicionais sobre a sugestão, _documentation_ que detalha a documentação da sugestão.
+
+No exemplo abaixo, primeiramente são definidas sugestões de texto comum, e então os fragmentos de código, _snippets_, para a linguagem 'language', que podem ser ativados através do comando 'Ctrl+Espaço', e conforme o texto é digitado as opções correspondentes vão sendo filtradas.
+
+```javascript
+monaco.languages.registerCompletionItemProvider("language", {
+  provideCompletionItems: (model, position) => {
+    const suggestions = [
+      {
+        label: "identificador",
+        kind: monaco.languages.CompletionItemKind.Text,
+        insertText: "${0:identificador}",
+        insertTextRules:
+          monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet
+      },
+      {
+        label: "texto",
+        kind: monaco.languages.CompletionItemKind.Text,
+        insertText: '"$0"',
+        insertTextRules:
+          monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet
+      },
+      // Snippets
+      {
+        label: "var",
+        kind: monaco.languages.CompletionItemKind.Snippet,
+        insertText: "var ${1:identificador} = ${0};",
+        insertTextRules:
+          monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+        detail: "Declaração de variável",
+        documentation: "var identificador = valor;"
+      },
+      {
+        label: "se",
+        kind: monaco.languages.CompletionItemKind.Snippet,
+        insertText: ["se (${1:condicao}) {", "\t${2}", "}"].join("\n"),
+        insertTextRules:
+          monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+        detail: "Instrução Se",
+        documentation: ["se (condicao) {", "\t", "}"].join("\n")
+      },
+      {
+        label: "sesenao",
+        kind: monaco.languages.CompletionItemKind.Snippet,
+        insertText: [
+          "se (${1:condicao}) {",
+          "\t${2}",
+          "} senao {",
+          "\t${3}",
+          "}"
+        ].join("\n"),
+        insertTextRules:
+          monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+        detail: "Instrução Se-Senao",
+        documentation: ["se (condicao) {", "\t", "} senao {", "\t", "}"].join("\n")
+      }
+    ];
+    return { suggestions: suggestions };
+  }
+});
 ```
