@@ -1,4 +1,19 @@
-# Antlr4 - Exemplo
+# Antlr Exemplo
+
+## Extensões recomendadas
+
+Visual Studio 2017:
+
+- [ANTLRLanguageSupport](https://marketplace.visualstudio.com/items?itemName=SamHarwell.ANTLRLanguageSupport)
+
+Visual Studio 2019:
+
+- [AntlrVSIX](https://marketplace.visualstudio.com/items?itemName=KenDomino.AntlrVSIX) Não oficial
+
+Visual Studio Code:
+
+- [ANTLR4 grammar syntax support](https://marketplace.visualstudio.com/items?itemName=mike-lischke.vscode-antlr4)
+- [EditorConfig](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
 
 ## Instalação
 
@@ -13,37 +28,41 @@
 
    Exemplo: `[Environment]::SetEnvironmentVariable("PATH", $Env:Path + ";%JAVA_HOME%", 'Machine')`
 
-### Antlr
+### Antlr4
 
-1. Baixar o arquivo do [Antlr4](https://www.antlr.org/download/) e adicionar no diretório `C:\Java\libs` e o incluir na variável CLASSPATH.
+1. Baixar o arquivo do [Antlr4](https://www.antlr.org/download/) no diretório `C:\Java\libs` e o incluir na variável CLASSPATH.
 
-   Exemplo: `[Environment]::SetEnvironmentVariable("CLASSPATH", $Env:CLASSPATH + ";C:\Java\libs\antlr-4.8-complete.jar", 'Machine')`
+```Powershell
+[Environment]::SetEnvironmentVariable("CLASSPATH", $Env:CLASSPATH + ";C:\Java\libs\antlr-4.8-complete.jar", 'Machine')
+```
 
-### Comandos de atalho (Opcional)
+#### Comandos de atalho (Opcional)
 
 No diretório `C:\Java\libs\antlr4` criar os arquivos '.bat' descritos abaixo para facilitar o acesso ao Antlr4, e adicionar o diretório a variável de ambiente PATH.
 
-Exemplo: `[Environment]::SetEnvironmentVariable("PATH", $Env:Path + ";C:\Java\libs\antlr4", 'Machine')`
-
-antlr4.bat
-
-```cmd
-java org.antlr.v4.Tool %*
+```Powershell
+[Environment]::SetEnvironmentVariable("PATH", $Env:Path + ";C:\Java\libs\antlr4", 'Machine')
 ```
 
-grun.bat
+- Arquivo `antlr4.bat`
 
-```cmd
-@ECHO OFF
-SET TEST_CURRENT_DIR=%CLASSPATH:.;=%
-if "%TEST_CURRENT_DIR%" == "%CLASSPATH%" ( SET CLASSPATH=.;%CLASSPATH% )
-@ECHO ON
-java org.antlr.v4.gui.TestRig %*
-```
+    ```cmd
+    java org.antlr.v4.Tool %*
+    ```
+
+- Arquivo `grun.bat`
+
+    ```cmd
+    @ECHO OFF
+    SET TEST_CURRENT_DIR=%CLASSPATH:.;=%
+    if "%TEST_CURRENT_DIR%" == "%CLASSPATH%" ( SET CLASSPATH=.;%CLASSPATH% )
+    @ECHO ON
+    java org.antlr.v4.gui.TestRig %*
+    ```
 
 ## Execução
 
-Com os comandos de atalho criados utilize o comando abaixo para gerar os arquivos do Antlr4 a apartir do g4.
+Com os comandos de atalho criados utilize o comando abaixo para gerar os arquivos do Antlr4 a partir do g4.
 
 ```Powershell
 antlr4 -Dlanguage=<linguagem destino> <nome arquivo>.g4 <opções>
@@ -59,21 +78,53 @@ java -jar antlr<versão-instalada>.jar -Dlanguage=<linguagem destino> <nome arqu
 
 Exemplo: `java -jar antlr-4.8-complete.jar -Dlanguage=CSharp Language.g4 -visitor -no-listener`
 
-## Antlr4
+## Análise Léxica e Sintática
 
-### Análise Léxica e Sintática
+O analisador léxico reconhece caracteres individuais e os transforma em símbolos, que o analisador sintático usa para criar estruturas lógicas.
 
-O analisador léxico reconhece caracteres individuais e os transforma em símbolos, nas partes que o analisador sintático usa para criar estruturas lógicas.
-
-As regras são geralmente definidas sintáticas e então léxicas, mesmo que coerentemente sejam aplicadas na ordem inversa. É importante lembrar também que as regras léxicas são analisadas na ordem em que aparecem, e podem ser ambíguas.
+As regras são geralmente definidas sintáticas e então léxicas, mesmo que coerentemente sejam aplicadas na ordem inversa. É importante lembrar também que as regras léxicas são analisadas na ordem em que aparecem, podem ser ambíguas e devem começar com letro maiúscula, embora por conveção todo o nome seja definido em letras maiúsculas, enquanto as regras sintáticas devem começar com letras minúsculas, emboram também por conveção costumam ser definidas somente por letras minúsculas.
 
 Como exemplo é possível citar o identificador, em diversas linguagens de programação esta pode ser qualquer combinação de caracteres, porém determinadas combinações, como "class" ou "function" não são permitidas, pois indicam uma estrutura de classe ou função. Assim a ordem das regras resolve a ambiguidade utilizando a primeira correspondência, e por tal motivo símbolos que identificam classes ou funções são definidos primeiro, enquanto o de identificadores é colocado por último.
 
 É importante notar também que é possível indicar ao ANTLR para ignorar regras durante a análise, exemplos comuns são espaços em branco e comentários, que geralmente são dispensáveis para se realizar a análise sintática.
 
-### Gramática
+```g4
+grammar SomaSimples;
 
-O nome da gramática, definido no inicio do arquivo, e o nome do arquivo devem ser os mesmos, e o arquivo deve possuir a extensão `.g4`.
+/* Regras sintáticas */
+
+operation: NUMBER '+' NUMBER; #somaFunction
+
+
+/* Regras léxicas */
+
+NUMBER: [0-9]+ ;
+
+WHITESPACE: ' ' -> skip;
+```
+
+No exemplo acima foi definida uma gramática denominada 'SimaSimples', que possui como regra léxica a definição de um número, algo composto pelos caractéres de 0 a 9, caracterizado por '[0-9]', em qualquer quantidade partir de um, caracterizado por '+', e que espaços em branco devem ser ignorados.
+
+Já a regra sintática definida, estabelece que uma operação é composta da definição de número, um símbolo de soma '+', e outro número, e essas são as informções do arquivo g4, sua responsabilidade é definir como interpretar uma entrada de texto, portanto não executa em si a operação de soma, esta função é repassada a implementação de 'operation' onde se deve definir como a operação deve ser realizada.
+
+Após a definição da gramática, se deve gerar os arquivos conforme demostrado no item [execução](#Execução), os arquivos gerados realizam a análise de um texto de entrada e verificam se está de acordo com as regras definidas na gramática, e então conforme a ordem de execução chamam as funções definidas pelo desenvolvedor para realizar as funções definidas na lingaugem.
+
+```text
+10 + 19
+```
+
+No exemplo de entrada acima para a gramática 'SomaSimples', seria identificado que o texto é composto de algo de bate com a descrição de um 'número', um símbolo '+', e outros caractéres que também correspondem com a descrição de um 'número', o que caracteriza a regra sintática 'operation', portanto esta seria uma entrada válida para a gramática 'SomaSimples', e caso haja uma função definida para a regra sintática 'operation' esta sera chamada, para realizar as ações necessárias para concluir a operação.
+
+Como o nome para a função de 'operation' foi definido como `#somaFunction`, é possível implementar a sobreescrita dessa função para atribuir as ações desejadas, o exemplo abaixo demonstra que como 'operation' é consituido por dois 'números', é necessário especificar a ordem de qual se deseja extrair o valor, então são convertidos para inteiro para se realizar a soma.
+
+```csharp
+public override int VisitSomaFunction([NotNull] LanguageParser.SomaFunctionContext context)
+{
+    int num1 = int.Parse(context.NUMBER(0).GetText());
+    int num2 = int.Parse(context.NUMBER(1).GetText());
+    return num1 + num2;
+}
+```
 
 ## Referências
 
