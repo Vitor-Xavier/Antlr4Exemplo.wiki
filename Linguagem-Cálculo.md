@@ -1,5 +1,29 @@
 # Linguagem Cálculo
 
+## Introdução
+
+A linguagem do cálculo do Sistema Tributário foi arquitetada para auxiliar a computação de valores de tributos e taxas através da utilização da ferramenta ANTLR4, provendo funções e recursos específicos para facilitar o acesso a dados, em português e de forma simplificada.
+
+Pela estrutura definida, todas as fórmulas devem se encerrar com uma [instrução `retorno`](#Instrução-Retorno), e é possível declarar variáveis locais através da [instrução `var`](#Instrução-Var), sem a necessidade de definir um tipo, porém a declaração de listas se dá pelo uso da [instrução `lista`](#Instrução-Lista), além de instruções lógicas e de repetição e as funções definidas na linguagem presentes neste documento. 
+
+O acesso a registros no banco de dados do Sistema Tributário, se decorre através do uso do caractere '@' seguido do nome da tabela, e então o caractere '.', e em seguida o nome da coluna, estrutura essa que pode sofrer alterações conforme o tipo de acesso realizado, representado no item de [constantes de suporte](#Constantes-de-Suporte).
+
+Exemplo de estrutura simples de uma fórmula na linguagem de cálculo, utilizando comentários, variáveis locais, constantes de suporte, e uma estrutura lógica, além da instrução retorno, obrigatória:
+
+```csharp
+// Definição de tamanho máximo
+var tamanhoMaximo = 100.5;
+var resultado = 0;
+
+// Verificação de tamanho máximo para aplicar ao resultado
+se (@Fisico.AreaTerreno == tamanhoMaximo) {
+    resultado = 3.5;
+} senao {
+    resultado = 3.0;
+}
+retorno resultado;
+```
+
 ## Palavras-chave
 
 ### Instrução Caso
