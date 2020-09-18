@@ -78,6 +78,10 @@ java -jar antlr<versão-instalada>.jar -Dlanguage=<linguagem destino> <nome arqu
 
 Exemplo: `java -jar antlr-4.8-complete.jar -Dlanguage=CSharp Language.g4 -visitor -no-listener`
 
+## NET Core
+
+Para projetos utilizando o ANTLR4 com .NET Core, é necessário o uso do pacote [Antlr4.Runtime.Standard](https://www.nuget.org/packages/Antlr4.Runtime.Standard/4.8.0), no projeto onde o ANTLR esteja configurado.
+
 ## Análise Léxica e Sintática
 
 O analisador léxico reconhece caracteres individuais e os transforma em símbolos, que o analisador sintático usa para criar estruturas lógicas.
@@ -129,3 +133,5 @@ public override int VisitSomaFunction([NotNull] LanguageParser.SomaFunctionConte
 ## Referências
 
 - [Antlr4 Mega Tutorial](https://tomassetti.me/antlr-mega-tutorial/)
+- [Getting started with ANTLR in C#](https://tomassetti.me/getting-started-with-antlr-in-csharp/)
+- [The Definitive ANTLR4 Reference](https://books.google.com.br/books?id=gA9QDwAAQBAJ&printsec=frontcover&dq=The+Definitive+ANTLR+4+Reference&hl=pt-BR&sa=X&ved=2ahUKEwi19rL-mvPrAhU9JrkGHZqlC38Q6AEwAHoECAYQAg#v=onepage&q=The%20Definitive%20ANTLR%204%20Reference&f=false)
