@@ -1,19 +1,5 @@
 # ANTLR Exemplo
 
-## Extensões recomendadas
-
-Visual Studio 2017:
-
-- [ANTLRLanguageSupport](https://marketplace.visualstudio.com/items?itemName=SamHarwell.ANTLRLanguageSupport)
-
-Visual Studio 2019:
-
-- [AntlrVSIX](https://marketplace.visualstudio.com/items?itemName=KenDomino.AntlrVSIX) *Não oficial
-
-Visual Studio Code:
-
-- [ANTLR4 grammar syntax support](https://marketplace.visualstudio.com/items?itemName=mike-lischke.vscode-antlr4)
-
 ## O que é?
 
 ANTLR (ANother Tool for Language Recognition) é um poderoso gerador para leitura, processamento, execução, ou tradução de texto estruturado ou arquivos binários. É comumente utilizado para arquitetar linguagens, ferramentas e frameworks. A partir de uma gramática, o ANTLR gera um analisador que pode executar e navegar em uma árvore estruturada.
@@ -99,9 +85,9 @@ Como o nome para a função de 'operation' foi definido como `#somaFunction`, o 
 
    Exemplo: `[Environment]::SetEnvironmentVariable("PATH", $Env:Path + ";%JAVA_HOME%", 'Machine')`
 
-### Antlr4
+### ANTLR4
 
-1. Baixar o arquivo do [Antlr4](https://www.antlr.org/download/) no diretório `C:\Java\libs` e o incluir na variável CLASSPATH.
+1. Baixar o arquivo do [ANTLR4](https://www.antlr.org/download/) no diretório `C:\Java\libs` e o incluir na variável CLASSPATH.
 
 ```Powershell
 [Environment]::SetEnvironmentVariable("CLASSPATH", $Env:CLASSPATH + ";C:\Java\libs\antlr-4.8-complete.jar", 'Machine')
@@ -134,7 +120,6 @@ No diretório `C:\Java\libs\antlr4` criar os arquivos '.bat' descritos abaixo pa
 ### NET Core
 
 Para projetos utilizando o ANTLR4 com .NET Core, é necessário o uso do pacote [Antlr4.Runtime.Standard](https://www.nuget.org/packages/Antlr4.Runtime.Standard/4.8.0), no projeto onde o ANTLR esteja configurado.
-
 
 ## Gerar Arquivos Auxiliares
 
