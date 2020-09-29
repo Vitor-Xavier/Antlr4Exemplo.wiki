@@ -144,3 +144,4 @@ Exemplo: `java -jar antlr-4.8-complete.jar -Dlanguage=CSharp Language.g4 -visito
 - [Antlr4 Mega Tutorial](https://tomassetti.me/antlr-mega-tutorial/)
 - [Getting started with ANTLR in C#](https://tomassetti.me/getting-started-with-antlr-in-csharp/)
 - [The Definitive ANTLR4 Reference](https://books.google.com.br/books?id=gA9QDwAAQBAJ&printsec=frontcover&dq=The+Definitive+ANTLR+4+Reference&hl=pt-BR&sa=X&ved=2ahUKEwi19rL-mvPrAhU9JrkGHZqlC38Q6AEwAHoECAYQAg#v=onepage&q=The%20Definitive%20ANTLR%204%20Reference&f=false)
+- [ANTLR4, .NET Core 2.1, and C#: Using the Visitor](https://fullboarllc.com/antlr4-dotnet-core-visitor/)
