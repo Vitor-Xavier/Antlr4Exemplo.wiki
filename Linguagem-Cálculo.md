@@ -52,6 +52,7 @@ parametro (numero) {
         resultado = 0.05;
     }
 }
+retorno resultado;
 ```
 
 ### Instrução Enquanto
@@ -67,6 +68,7 @@ var contador = 0;
 enquanto (contador < 3) {
     contador += 1;
 }
+retorno contador;
 ```
 
 ### Instrução Padrão
@@ -95,6 +97,7 @@ parametro (numero) {
         resultado = 0.05;
     }
 }
+retorno resultado;
 ```
 
 ### Instrução Parâmetro
@@ -119,6 +122,7 @@ parametro (numero) {
         parar;
     }
 }
+retorno resultado;
 ```
 
 ### Instrução Parar
@@ -133,6 +137,7 @@ enquanto (i < 4) {
     }
     i += 1;
 }
+retorno i;
 ```
 
 ### Instrução Retorno
@@ -154,6 +159,7 @@ var resultado = 0;
 se (numero >= 0) {
     resultado = 1.5;
 }
+retorno resultado;
 ```
 
 ### Instrução Se-Senão
@@ -168,6 +174,7 @@ se (numero >= 0) {
 } senao {
     resultado = 2;
 }
+retorno resultado;
 ```
 
 ### Instrução Var
@@ -179,6 +186,7 @@ Variáveis não possuem um tipo definido, portanto é possível declarar uma var
 ```csharp
 var i = 0;
 i = 90.6;
+retorno i;
 ```
 
 ### Instrução Lista
@@ -187,6 +195,7 @@ A instrução `lista` permite a declaração de listas, que são representaçõe
 
 ```csharp
 lista listaTeste = [];
+retorno listaTeste;
 ```
 
 Listas possuem uma coleção de objetos, portanto para cada elemento da lista, é possível atribuir um identificador e a ele um valor, conforme posição na lista.
@@ -194,6 +203,7 @@ Listas possuem uma coleção de objetos, portanto para cada elemento da lista, �
 ```csharp
 lista listaTeste = [];
 listaTeste[0].Teste = 10;
+retorno listaTeste[0].Teste;
 ```
 
 No exemplo anterior foi declarada uma lista nomeada de `listaTeste`, e então na posição `0` de `listaTeste` foi criada a variável `Teste` contendo o valor `10`.
