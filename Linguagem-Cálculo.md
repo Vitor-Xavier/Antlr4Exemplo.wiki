@@ -826,7 +826,7 @@ var total = _CONTSE(ls, Valor > 10);
 A função `_CARACTERISTICA`, através de consulta a base de dados retorna o conteúdo da coluna valor ou fator, conforme solicitado no parâmetro `valor_fator_caracteristica`, das características gerais do sistema.
 
 ```csharp
-_CARACTERISTICA(descricao_caracteristica, codigo_caracteristica, valor_fator_caracteristica [, exercicio_caracteristica])
+_CARACTERISTICA(descricao_caracteristica, codigo_caracteristica, valor_fator_caracteristica, exercicio_caracteristica)
 ```
 
 Parâmetros:
@@ -837,7 +837,7 @@ Parâmetros:
 
 `valor_fator_caracteristica` Campo a se extrair o conteúdo. (VALOR ou FATOR)
 
-`exercicio_caracteristica` (Opcional) Exercício da característica.
+`exercicio_caracteristica` Exercício da característica.
 
 Exemplo:
 
@@ -898,7 +898,7 @@ lista caracteristicas = _CARACTERISTICATABELA("FisicoCaracteristicas", "Descrica
 A função `_ATIVIDADETABELA`, através de consulta a base de dados retorna o valor da Atividade da tabela informada.
 
 ```csharp
-_ATIVIDADETABELA(tabela, descricao, coluna, exercicio [, coluna_filtro] [, campos[]])
+_ATIVIDADETABELA(tabela, descricao, coluna, coluna_filtro, exercicio [, campos[]])
 ```
 
 Parâmetros:
@@ -909,16 +909,16 @@ Parâmetros:
 
 `coluna` Coluna da atividade.
 
-`exercicio` Exercício da atividade.
+`coluna_filtro` Coluna para realizar a filtragem.
 
-`coluna_filtro` (Opcional) Coluna para realizar a filtragem.
+`exercicio` Exercício da atividade.
 
 `campos` (Opcional) Lista de campos a se extrair o conteúdo.
 
 Exemplo:
 
 ```csharp
-lista atividades = _ATIVIDADETABELA("CCMAtividades", "SERVIÇOS116", "ccm", 2019, "IdAtividade", ["Atividades.VlrAtividade", "Atividades.Aliquota", "AtividadesVlrs.Valor", "AtividadesVlrs.DtInicio"]);
+lista atividades = _ATIVIDADETABELA("CCMAtividades", "SERVIÇOS116", "ccm", "IdAtividade", 2019, ["Atividades.VlrAtividade", "Atividades.Aliquota", "AtividadesVlrs.Valor", "AtividadesVlrs.DtInicio"]);
 ```
 
 ___
