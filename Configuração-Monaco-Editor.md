@@ -1,4 +1,4 @@
-# Monaco Editor
+# Configuração Monaco Editor
 
 ### Instalação
 
