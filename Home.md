@@ -41,7 +41,7 @@ WHITESPACE: ' ' -> skip;
 
 ### Regras sintáticas de SomaSimples
 
-- `operation: NUMBER '+' NUMBER; #somaFunction` Define que o conjunto de um símbolo 'NUMBER' acrescido do caractere '+', e de outro símbolo 'NUMBER', constitui uma estrutura lógica denominada 'operation', e que a função responsável por executar essa estrutura deve chamar 'somaFunction'.
+- `operation: NUMBER '+' NUMBER; #somaFunction` Define que o conjunto de um símbolo 'NUMBER' acrescido do carácter '+', e de outro símbolo 'NUMBER', constitui uma estrutura lógica denominada 'operation', e que a função responsável por executar essa estrutura deve chamar 'somaFunction'.
 
 > **Observação**
 > 
@@ -55,7 +55,7 @@ O texto de entrada a ser analisado deve respeitar a primeira regra sintática de
 10 + 19
 ```
 
-No exemplo de entrada acima para a gramática 'SomaSimples', seria identificado que o texto é composto de um símbolo compatível com a definição de 'NUMBER', um caractere '+', e outro símbolo que também corresponde com a definição de 'NUMBER', conjunto esse que caracteriza a regra sintática 'operation', e contando que esta representa a operação principal da linguagem 'SomaSimples', descreve uma entrada válida.
+No exemplo de entrada acima para a gramática 'SomaSimples', seria identificado que o texto é composto de um símbolo compatível com a definição de 'NUMBER', um carácter '+', e outro símbolo que também corresponde com a definição de 'NUMBER', conjunto esse que caracteriza a regra sintática 'operation', e contando que esta representa a operação principal da linguagem 'SomaSimples', descreve uma entrada válida.
 
 ### `Visitor` SomaSimples
 
