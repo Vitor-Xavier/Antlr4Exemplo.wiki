@@ -2,7 +2,7 @@
 
 ## O que é?
 
-ANTLR (ANother Tool for Language Recognition) é um poderoso gerador para leitura, processamento, execução, ou tradução de texto estruturado ou arquivos binários. É comumente utilizado para arquitetar linguagens, ferramentas e frameworks. A partir de uma gramática, o ANTLR gera um analisador que pode executar e navegar em uma árvore estruturada.
+ANTLR (Another Tool for Language Recognition) é um poderoso gerador para leitura, processamento, execução, ou tradução de texto estruturado ou arquivos binários. É comumente utilizado para arquitetar linguagens, ferramentas e frameworks. A partir de uma gramática, o ANTLR gera um analisador que pode executar e navegar em uma árvore estruturada.
 
 ## Análise Léxica e Sintática
 
@@ -76,39 +76,43 @@ Como o nome para a função de 'operation' foi definido como `#somaFunction`, o 
 
 ### Java
 
-1. Baixar e instalar o [Java Development Kit](https://www.oracle.com/technetwork/pt/java/javase/downloads/jdk8-downloads-2133151.html).
+1. Baixar e instalar o [Java Development Kit](https://www.oracle.com/technetwork/pt/java/javase/downloads/jdk8-downloads-2133151.html) ou [OpenJDK](https://www.microsoft.com/openjdk).
 1. Alterar a variável de ambiente do Java para a nova versão instalada.
 
    Exemplo: `[Environment]::SetEnvironmentVariable("JAVA_HOME", "C:\Program Files\Java\jdk1.8.0_231", 'Machine')`
 
 1. Editar a variável de ambiente PATH para incluir o caminho da variável do Java.
 
-   Exemplo: `[Environment]::SetEnvironmentVariable("PATH", $Env:Path + ";%JAVA_HOME%", 'Machine')`
+   Exemplo: `[Environment]::SetEnvironmentVariable("PATH", $Env:Path + ";%JAVA_HOME%\bin", 'Machine')`
 
 ### ANTLR4
 
-1. Baixar o arquivo do [ANTLR4](https://www.antlr.org/download/) no diretório `C:\Java\libs` e o incluir na variável CLASSPATH.
+1. Criar o diretório `C:\JavaLib`.
 
-```Powershell
-[Environment]::SetEnvironmentVariable("CLASSPATH", $Env:CLASSPATH + ";C:\Java\libs\antlr-4.8-complete.jar", 'Machine')
-```
+1. Baixar o arquivo do [ANTLR4 4.9.2](https://www.antlr.org/download/) e adicionar no diretório `C:\JavaLib` 
+
+1. Incluir o caminho do arquivo na variável CLASSPATH.
+
+   Exemplo: `[Environment]::SetEnvironmentVariable("CLASSPATH", $Env:CLASSPATH + ";C:\JavaLib\antlr-4.9.2-complete.jar", 'Machine')`
 
 #### Comandos de atalho (Opcional)
 
-No diretório `C:\Java\libs\antlr4` criar os arquivos '.bat' descritos abaixo para facilitar o acesso ao Antlr4, e adicionar o diretório a variável de ambiente PATH.
+É possível facilitar o acesso ao ANTLR4 através da criação de arquivos auxiliares, com seu diretório registrado na variável de ambiente PATH.
 
-```Powershell
-[Environment]::SetEnvironmentVariable("PATH", $Env:Path + ";C:\Java\libs\antlr4", 'Machine')
-```
+1. Criar o diretório `C:\JavaLib\antlr4`.
 
-- Arquivo `antlr4.bat`
+1. Criar o arquivo 'antlr4.bat', com o conteúdo descrito abaixo.
 
+    antlr4.bat
+    
     ```cmd
     java org.antlr.v4.Tool %*
     ```
 
-- Arquivo `grun.bat`
+1. Criar o arquivo 'grun.bat', com o conteúdo descrito abaixo.
 
+    grun.bat
+    
     ```cmd
     @ECHO OFF
     SET TEST_CURRENT_DIR=%CLASSPATH:.;=%
@@ -117,13 +121,17 @@ No diretório `C:\Java\libs\antlr4` criar os arquivos '.bat' descritos abaixo pa
     java org.antlr.v4.gui.TestRig %*
     ```
 
+1. Adicionar o diretório na variável de ambiente PATH.
+
+	Exemplo: `[Environment]::SetEnvironmentVariable("PATH", $Env:Path + ";C:\JavaLib\antlr4", 'Machine')`
+
 ### NET Core
 
 Para projetos utilizando o ANTLR4 com .NET Core, é necessário o uso do pacote [Antlr4.Runtime.Standard](https://www.nuget.org/packages/Antlr4.Runtime.Standard/4.8.0), no projeto onde o ANTLR esteja configurado.
 
 ## Gerar Arquivos Auxiliares
 
-Com os comandos de atalho criados utilize o comando abaixo para gerar os arquivos do Antlr4 a partir do g4.
+Com os comandos de atalho criados utilize o comando abaixo para gerar os arquivos do ANTLR4 a partir do g4.
 
 ```Powershell
 antlr4 -Dlanguage=<linguagem destino> <nome arquivo>.g4 <opções>
