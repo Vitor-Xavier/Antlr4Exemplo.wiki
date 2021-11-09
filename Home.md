@@ -45,7 +45,7 @@ WHITESPACE: ' ' -> skip;
 
 > **Observação**
 > 
-> Por ser a primeira regra sintática, a regra 'operation' é também a regra principal do gramática 'SomaSimples', assim outras regras sintáticas só seriam acessíveis se estiver contidas nela.
+> Por ser a primeira regra sintática, a regra 'operation' é também a regra principal da gramática 'SomaSimples', assim outras regras sintáticas só seriam acessíveis se estivessem contidas nela.
 
 ### Entrada SomaSimples
 
